@@ -1,0 +1,35 @@
+services:
+  mongo1:
+    image: mongo:7.0
+    container_name: farmabajio-rs-mongo1
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27117:27017"
+    volumes:
+      - rs_mongo1_data:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo2:
+    image: mongo:7.0
+    container_name: farmabajio-rs-mongo2
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27118:27017"
+    volumes:
+      - rs_mongo2_data:/data/db
+      - ./scripts:/scripts:ro
+
+  mongo3:
+    image: mongo:7.0
+    container_name: farmabajio-rs-mongo3
+    command: ["mongod", "--replSet", "rsFarma", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27119:27017"
+    volumes:
+      - rs_mongo3_data:/data/db
+      - ./scripts:/scripts:ro
+
+volumes:
+  rs_mongo1_data:
+  rs_mongo2_data:
+  rs_mongo3_data:

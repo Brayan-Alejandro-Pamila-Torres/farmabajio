@@ -1,0 +1,14 @@
+services:
+  mongo-recetas:
+    image: mongo:7.0
+    container_name: farmabajio-mongo-recetas
+    ports:
+      - "27027:27017"
+    volumes:
+      - recetas_data:/data/db
+      - ./scripts:/scripts:ro
+    restart: unless-stopped
+
+volumes:
+  recetas_data:
+  

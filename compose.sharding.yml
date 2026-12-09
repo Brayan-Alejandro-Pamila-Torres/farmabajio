@@ -1,0 +1,44 @@
+services:
+  configsvr:
+    image: mongo:7.0
+    container_name: farmabajio-configsvr
+    command: ["mongod", "--configsvr", "--replSet", "configRS", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27217:27017"
+    volumes:
+      - configsvr_data:/data/db
+      - ./scripts:/scripts:ro
+
+  shard1:
+    image: mongo:7.0
+    container_name: farmabajio-shard1
+    command: ["mongod", "--shardsvr", "--replSet", "shard1RS", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27218:27017"
+    volumes:
+      - shard1_data:/data/db
+      - ./scripts:/scripts:ro
+
+  shard2:
+    image: mongo:7.0
+    container_name: farmabajio-shard2
+    command: ["mongod", "--shardsvr", "--replSet", "shard2RS", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27219:27017"
+    volumes:
+      - shard2_data:/data/db
+      - ./scripts:/scripts:ro
+
+  mongos:
+    image: mongo:7.0
+    container_name: farmabajio-mongos
+    command: ["mongos", "--configdb", "configRS/configsvr:27017", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27220:27017"
+    volumes:
+      - ./scripts:/scripts:ro
+
+volumes:
+  configsvr_data:
+  shard1_data:
+  shard2_data:
